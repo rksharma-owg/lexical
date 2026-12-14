@@ -18,6 +18,17 @@ jobs:
       VITEST_BROWSER: ${{ inputs.browser }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check out the contribution revision
+        shell: bash
+        run: |
+          patch=$(git rev-parse "$GITHUB_SHA^")
+          test "$patch" = 3318d94564e50bbcd969621ac2fca2cd856effc4
+          git checkout --detach "$patch"
+          test "$(git rev-parse HEAD^2)" = 7f9e67367896a0df4b2674a3cb5106452ec78287
+          git show -s --format='%H %P'
       - uses: ./.github/actions/setup-pnpm
         with:
           node-version: ${{ inputs.node-version }}
