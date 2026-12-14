@@ -1,0 +1,22 @@
+name: Lexical Yjs contribution preflight
+on:
+  push:
+    branches: [preflight/preloaded-yjs-review-dec14]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  core:
+    uses: ./.github/workflows/call-core-tests.yml
+  canary:
+    uses: ./.github/workflows/call-e2e-canary-tests.yml
+  collaboration:
+    uses: ./.github/workflows/call-e2e-test.yml
+    with:
+      os: ubuntu-latest
+      node-version: '24.x'
+      browser: chromium
+      editor-mode: rich-text-with-collab
+      fail-on-cache-miss: false
